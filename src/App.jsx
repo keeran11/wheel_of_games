@@ -7,6 +7,7 @@ import Confetti from './components/Confetti';
 import SponsorBanner from './components/SponsorBanner';
 import SpinHistory from './components/SpinHistory';
 import { getGameConfig } from './gameConfig';
+import { getSpinPlan } from './utils/spinPlan';
 import './App.css';
 
 const DEFAULT_ENTRIES = [
@@ -15,6 +16,14 @@ const DEFAULT_ENTRIES = [
   { id: 3, name: 'Charlie' },
   { id: 4, name: 'Diana' },
   { id: 5, name: 'Eve' }
+];
+
+const DEFAULT_GIFTS = [
+  { id: 1, name: 'T-Shirt' },
+  { id: 2, name: 'Sticker Pack' },
+  { id: 3, name: 'Mug' },
+  { id: 4, name: 'Notebook' },
+  { id: 5, name: 'Cap' }
 ];
 
 const DEFAULT_COLORS = [
@@ -30,7 +39,7 @@ document.title = game.title;
 function App() {
   const [entries, setEntries] = useState(() => {
     const saved = localStorage.getItem(game.storage.entries);
-    return saved ? JSON.parse(saved) : DEFAULT_ENTRIES;
+    return saved ? JSON.parse(saved) : (game.key === 'gifts' ? DEFAULT_GIFTS : DEFAULT_ENTRIES);
   });
 
   const [colors, setColors] = useState(() => {
@@ -262,6 +271,7 @@ function App() {
             colors={colors}
             wheelSize={wheelSize}
             soundEnabled={soundEnabled}
+            spinPlan={getSpinPlan(game.key)}
           />
         </div>
 

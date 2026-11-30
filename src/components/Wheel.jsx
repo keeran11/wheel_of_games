@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useMemo, forwardRef, useImperativeHandle } from 'react';
 import './Wheel.css';
 
-const Wheel = forwardRef(({ entries, onWinner, spinDuration = 5000, colors, wheelSize = 500, soundEnabled = true }, ref) => {
+const Wheel = forwardRef(({ entries, onWinner, spinDuration = 5000, colors, wheelSize = 500, soundEnabled = true, spinPlan }, ref) => {
   const canvasRef = useRef(null);
   const [isSpinning, setIsSpinning] = useState(false);
   const [rotation, setRotation] = useState(0);
@@ -273,7 +273,18 @@ const Wheel = forwardRef(({ entries, onWinner, spinDuration = 5000, colors, whee
 
     // Random rotation between 1800 and 3600 degrees (5-10 full rotations)
     const randomSpins = 5 + Math.random() * 5;
-    const randomDegrees = Math.random() * 360;
+    let randomDegrees = Math.random() * 360;
+
+    const planned = spinPlan ? spinPlan(spinEntriesRef.current) : null;
+    if (planned !== null && planned !== undefined) {
+      const count = spinEntriesRef.current.length;
+      const degreesPerSegment = 360 / count;
+      const segment = count - planned - 0.5 + (Math.random() - 0.5) * 0.6;
+      const wanted = (((segment * degreesPerSegment) % 360) + 360) % 360;
+      const base = rotation + randomSpins * 360;
+      randomDegrees = (((wanted - base) % 360) + 360) % 360;
+    }
+
     const totalRotation = rotation + (randomSpins * 360) + randomDegrees;
 
     targetRotationRef.current = totalRotation;
