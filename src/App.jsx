@@ -7,7 +7,6 @@ import Confetti from './components/Confetti';
 import SponsorBanner from './components/SponsorBanner';
 import SpinHistory from './components/SpinHistory';
 import { getGameConfig } from './gameConfig';
-import { getSpinPlan } from './utils/spinPlan';
 import './App.css';
 
 const DEFAULT_ENTRIES = [
@@ -271,7 +270,6 @@ function App() {
             colors={colors}
             wheelSize={wheelSize}
             soundEnabled={soundEnabled}
-            spinPlan={getSpinPlan(game.key)}
           />
         </div>
 
